@@ -338,9 +338,9 @@
     setPaused(paused);
 
     // pause the photos while the recap video is playing
-    var vid = $("#synapse-video");
-    if (vid) {
-      vid.addEventListener("play", function () { if (!paused) setPaused(true); });
+    var synBtn = $("#yt-synapse .yt-play");
+    if (synBtn) {
+      synBtn.addEventListener("click", function () { if (!paused) setPaused(true); });
     }
   })();
 
@@ -354,7 +354,7 @@
     btn.addEventListener("click", function () {
       var f = document.createElement("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
-      f.title = "USF Boundless Bulls video about Freeman Talla";
+      f.title = box.getAttribute("data-title") || "USF Boundless Bulls video about Freeman Talla";
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.referrerPolicy = "strict-origin-when-cross-origin";
       f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox");
