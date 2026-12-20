@@ -860,3 +860,4 @@ html.framed body { display: none !important; }
 }
 .wide-video figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-top: 12px; font-size: .9rem; color: var(--ink-soft); }
 .wide-video figcaption .text-link { font-size: 1rem; }
+.synapse-text .talk-sub { margin: -4px 0 6px; font-family: var(--serif); font-style: italic; font-size: 1.05rem; color: var(--ink-soft); }
