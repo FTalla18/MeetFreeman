@@ -1,0 +1,7 @@
+# ai.txt: the content, photos and video on this site may not be used
+# to train, fine-tune or ground AI/ML models, or for text and data mining.
+User-Agent: *
+Disallow: /
+Disallow: *.webp
+Disallow: *.mp4
+Disallow: *.html

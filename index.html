@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="afternoon" data-mode="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freeman Talla · engineer, analyst, partnership builder</title>
+<meta name="description" content="Freeman Talla: engineer and analyst in Sarasota, Florida. Partnerships and data at Junior Achievement of Tampa Bay, M.S. AI & Business Analytics at USF, and SOLAccess, a mission to bring reliable light to the world, one country at a time.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="index, follow, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0B1B3F">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/ebgaramond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<script src="assets/js/theme-boot.js"></script>
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+
+<!-- ===== Living background: sky, sun/moon, stars, drifting gold shapes ===== -->
+<div class="sky" aria-hidden="true">
+  <div class="sky-layer sky-morning"></div>
+  <div class="sky-layer sky-afternoon"></div>
+  <div class="sky-layer sky-evening"></div>
+  <div class="stars" id="stars"></div>
+  <div class="orb" id="orb"><span class="orb-glow"></span></div>
+  <svg class="drift d1" viewBox="0 0 100 100"><polygon points="50,3 93,27 93,73 50,97 7,73 7,27"/></svg>
+  <svg class="drift d2" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="30"/></svg>
+  <svg class="drift d3" viewBox="0 0 100 100"><polygon points="50,6 95,92 5,92"/></svg>
+  <svg class="drift d4" viewBox="0 0 100 100"><path d="M5 50 H35 V20 H65 V80 H95"/><circle cx="5" cy="50" r="4"/><circle cx="95" cy="80" r="4"/></svg>
+  <svg class="drift d5" viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="8" transform="rotate(45 50 50)"/></svg>
+  <svg class="drift d6" viewBox="0 0 100 100"><polygon points="50,3 93,27 93,73 50,97 7,73 7,27"/></svg>
+</div>
+
+<!-- ===== Theme palette (side) ===== -->
+<aside class="palette" aria-label="Colour theme">
+  <button class="palette-toggle" id="palette-toggle" aria-expanded="false" aria-controls="palette-tray" title="Change the light">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.7-.8 1.7-1.6 0-.5-.2-.8-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.6 17 3 12 3z"/><circle class="dot g" cx="7.5" cy="11" r="1.5"/><circle class="dot r" cx="10" cy="7" r="1.5"/><circle class="dot b" cx="14.5" cy="7" r="1.5"/><circle class="dot w" cx="17" cy="11" r="1.5"/></svg>
+    <span class="sr">Theme</span>
+  </button>
+  <div class="palette-tray" id="palette-tray" role="group" aria-label="Choose the light">
+    <button data-mode="morning" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M4.9 9.9l2 2M19.1 9.9l-2 2"/></svg><span>Morning</span></button>
+    <button data-mode="afternoon" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span>Afternoon</span></button>
+    <button data-mode="evening" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><span>Evening</span></button>
+    <button data-mode="auto" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Auto</span></button>
+  </div>
+</aside>
+
+<!-- ===== Navigation ===== -->
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Freeman Talla, back to top">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="20,2 37,11 37,29 20,38 3,29 3,11"/><text x="20" y="25.5" text-anchor="middle">FT</text></svg>
+    </a>
+    <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr">Menu</span></button>
+    <ul id="nav-links">
+      <li><a href="#story">Story</a></li>
+      <li><a href="#now">Now</a></li>
+      <li><a href="#path">Path</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#press">Press</a></li>
+      <li><a href="#giving">Giving back</a></li>
+            <li><a class="nav-cta" href="#contact">Say hello</a></li>
+    </ul>
+  </nav>
+</header>
+
+
+<main id="main">
+
+<!-- ===== Hero ===== -->
+<section class="hero" id="top">
+  <div class="hero-text reveal">
+    <p class="eyebrow">Sarasota, Florida · originally from Cameroon</p>
+    <h1>Hi, I'm <em>Freeman</em>.</h1>
+    <p class="lede">I'm an engineer who ended up working with people as much as with circuits. These days I help <strong>Junior Achievement of Tampa Bay</strong> build partnerships and turn its data into decisions, and I'm finishing a master's in <strong>AI &amp; Business Analytics</strong> at USF.</p>
+    <p class="lede soft">This site is part portfolio, part thank-you note: things I've built, people I've learned from, and a few moments I'm grateful for.</p>
+    <div class="cta-row">
+      <a class="btn btn-gold" href="#projects">See what I've worked on</a>
+      <a class="btn btn-ghost" href="#contact">Say hello</a>
+    </div>
+    <ul class="chips" aria-label="Quick facts">
+      <li>Partnerships</li><li>Data &amp; analytics</li><li>Python · SQL</li><li>Embedded systems</li><li>English · Français</li>
+    </ul>
+  </div>
+
+  <div class="hero-art reveal">
+    <div class="ring" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <defs><path id="ring-path" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs>
+        <text><textPath href="#ring-path">ENGINEER · ANALYST · PARTNERSHIP BUILDER · MENTOR · LIFELONG LEARNER ·</textPath></text>
+      </svg>
+    </div>
+    <figure class="frame-arch">
+      <img src="assets/img/portrait-suit.webp" width="1100" height="1536" alt="Freeman in a navy suit and dotted tie, holding a laptop bag in a university hallway" fetchpriority="high">
+    </figure>
+    <div class="hex-badge" aria-hidden="true"><span>EIT</span></div>
+    <div class="tracker-mini" aria-hidden="true">
+      <svg viewBox="0 0 120 90">
+        <line class="post" x1="60" y1="52" x2="60" y2="86"/>
+        <line class="base" x1="40" y1="86" x2="80" y2="86"/>
+        <g class="panel" id="hero-panel">
+          <rect x="22" y="40" width="76" height="12" rx="2"/>
+          <line x1="41" y1="40" x2="41" y2="52"/><line x1="60" y1="40" x2="60" y2="52"/><line x1="79" y1="40" x2="79" y2="52"/>
+        </g>
+      </svg>
+    </div>
+    <p class="tracker-note">My first engineering project was a sun tracker. This little panel follows the sun too: try the palette on the right.</p>
+  </div>
+</section>
+
+<!-- ===== Marquee of small facts ===== -->
+<div class="marquee" aria-label="A few facts">
+  <div class="marquee-track">
+    <span>Junior Achievement of Tampa Bay</span><span class="m-dot"></span>
+    <span>USF · M.S. AI &amp; Business Analytics (FinTech)</span><span class="m-dot"></span>
+    <span>USF Ambassador · Director of Administration</span><span class="m-dot"></span>
+    <span>Engineer-In-Training</span><span class="m-dot"></span>
+    <span>SnowPro Associate</span><span class="m-dot"></span>
+    <span>Kennesaw State · summa cum laude</span><span class="m-dot"></span>
+    <span>PKFokam Institute of Excellence</span><span class="m-dot"></span>
+    <span>3DE mentor since 2022</span><span class="m-dot"></span>
+  </div>
+  <div class="marquee-track" aria-hidden="true">
+    <span>Junior Achievement of Tampa Bay</span><span class="m-dot"></span>
+    <span>USF · M.S. AI &amp; Business Analytics (FinTech)</span><span class="m-dot"></span>
+    <span>USF Ambassador · Director of Administration</span><span class="m-dot"></span>
+    <span>Engineer-In-Training</span><span class="m-dot"></span>
+    <span>SnowPro Associate</span><span class="m-dot"></span>
+    <span>Kennesaw State · summa cum laude</span><span class="m-dot"></span>
+    <span>PKFokam Institute of Excellence</span><span class="m-dot"></span>
+    <span>3DE mentor since 2022</span><span class="m-dot"></span>
+  </div>
+</div>
+
+<!-- ===== Story ===== -->
+<section class="section story" id="story">
+  <div class="story-photo reveal">
+    <figure class="frame-arch tv-portrait">
+      <img src="assets/img/tata-virginie.webp" width="614" height="992" loading="lazy" decoding="async" alt="Portrait of Tata Virginie, Freeman's aunt, in a colourful patterned dress, her hand resting under her chin">
+    </figure>
+    <p class="tv-caption">Tata Virginie</p>
+  </div>
+  <div class="story-text reveal">
+    <p class="eyebrow">Why I do this</p>
+    <h2>Why the lights matter to me</h2>
+    <p>Tata Virginie was my mother's sister, and one of the kindest souls I have ever known. She loved me like her own. I spent many school holidays with her and her family in Yaoundé, and nobody, and I mean nobody, made ndolè like she did.</p>
+    <p class="beat">I was thirteen when we lost her.</p>
+    <p>She collapsed, and we rushed her to the nearest hospital, only to be turned away because they had no electricity. So we kept going, toward the general hospital twenty minutes away. I can still see my mum in the back of that taxi, crying, holding on to her sister, talking to her the whole way, trying to keep her awake, trying to keep her with us.</p>
+    <p>By the time we got there, she was gone. The doctors tried to bring her back. I don't think I will ever forget the look on the doctor's face when he came out of that room.</p>
+    <p>That moment shattered me. But it also planted a seed: a promise that I would do everything I could so that no family loses someone they love to something as preventable as a blackout.</p>
+    <p>Her memory became my compass. While studying electrical engineering in Yaoundé, I turned my grief into questions. How many other families have lived this? How do we stop it from happening again? The longer I looked, the bigger the answer became. In Cameroon, families go about twenty-five hours a week without power. Students study by candlelight. Clinics, shops and workshops lose hours they can't get back. Reliable electricity is what lets a hospital save a life, a student build a future and a business grow, hire and invest. I truly believe it could be what takes my country to the next level.</p>
+    <p>And it isn't only Cameroon. After nearly every talk I've given in Tampa Bay, at pitch competitions and at the Synapse Summit, someone has come up to me afterwards, from Haiti and from many other countries, to say: <em>“That's my country too.”</em> Then they ask whether I'd bring the solution to them. My answer is always the same: absolutely.</p>
+    <p>That's what <strong>SOLAccess</strong> is about: bringing light to the world, one country at a time, starting with home. I'm one person, and I'm still learning, but with persistence and the support of good people, I believe we can turn <em>“what if”</em> into <em>“what is.”</em></p>
+    <p class="beat">For Tata Virginie.</p>
+    <blockquote class="quote-tile">
+      <p>“Tata Virginie's light was extinguished too soon, but her story ignited a fire in me to bring light to others.”</p>
+      <footer>From my piece <cite>“My Greatest Inspiration: A Light in the Darkness”</cite>, USF Globull Lens newsletter, Aug 2025</footer>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ===== Now ===== -->
+<section class="section now" id="now">
+  <header class="section-head reveal">
+    <p class="eyebrow">Today</p>
+    <h2>What I'm working on now</h2>
+    <p class="section-sub">Partnership Engagement Manager &amp; Data Analyst at Junior Achievement of Tampa Bay. Half relationships, half data: building trust with partners on one side, and on the other, the systems, models and dashboards that show what that trust is achieving.</p>
+  </header>
+  <div class="now-grid">
+    <article class="tile tile-photo reveal">
+      <figure class="frame-hex"><img src="assets/img/partners.webp" width="1044" height="1100" loading="lazy" decoding="async" alt="Freeman standing between two partner representatives outside a building"></figure>
+      <h3>Partnerships</h3>
+      <p>I help bring local organizations into JA's 3DE program as it opens in Sarasota County this fall. Months of conversations turned into partnerships with <strong>Achieva Credit Union</strong>, the <strong>Greater Sarasota Chamber of Commerce</strong> and <strong>Mote Marine</strong>, and I've had the chance to share the work with groups like the CareerEdge Manufacturing Council and at the Chamber's Grand Expo.</p>
+    </article>
+    <article class="tile tile-diagram reveal">
+      <div class="pipeline" aria-hidden="true">
+        <svg viewBox="0 0 320 210">
+          <g class="node n1"><rect x="10" y="20" width="120" height="44" rx="10"/><text x="70" y="47">CRM &amp; OData</text></g>
+          <g class="node n2"><rect x="190" y="20" width="120" height="44" rx="10"/><text x="250" y="47">Python</text></g>
+          <g class="node n3"><rect x="190" y="140" width="120" height="44" rx="10"/><text x="250" y="167">Models</text></g>
+          <g class="node n4"><rect x="10" y="140" width="120" height="44" rx="10"/><text x="70" y="167">Dashboards</text></g>
+          <path class="wire" d="M130 42 H190"/><path class="wire" d="M250 64 V140"/><path class="wire" d="M190 162 H130"/><path class="wire" d="M70 140 V64"/>
+          <circle class="spark" r="5"><animateMotion dur="5s" repeatCount="indefinite" path="M130 42 H190 M250 64 V140 M190 162 H130 M70 140 V64"/></circle>
+        </svg>
+      </div>
+      <h3>Data, end to end</h3>
+      <p>Query engineering in Blackbaud CRM with live OData refresh; executive dashboards that flag lagging pledges and initiatives before they slip; a Python pipeline that reconciles CRM and Sage Intacct at month-end; data-quality cleanup across tens of thousands of records ahead of a Microsoft Dynamics 365 migration; and a cross-school statistical model of 3DE outcomes that gives partners honest, privacy-safe evidence of impact.</p>
+    </article>
+    <article class="tile tile-photo reveal">
+      <figure class="frame-blob"><img src="assets/img/judge-3de.webp" width="825" height="1100" loading="lazy" decoding="async" alt="Freeman standing in front of a colourful 3DE by Junior Achievement banner"></figure>
+      <h3>Classrooms</h3>
+      <p>I coordinate the business volunteers who come into schools for coaching days and case-challenge judging. Watching high schoolers present their ideas to real business people is easily the best part of the job.</p>
+    </article>
+  </div>
+
+  <article class="origin reveal">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6h24a4 4 0 0 1 4 4v44a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path d="M28 51h8"/><path d="M52 14c4 3 6 7 6 12M56 8c6 5 8 11 8 18" /></svg>
+    <div>
+      <p class="eyebrow">How I got here</p>
+      <h3>A proposal, and a phone call one evening</h3>
+      <p>Since 2022 I've volunteered with JA's 3DE program in Tampa Bay high schools (Dunedin, Hillsborough and St.&nbsp;Pete High among them) and read with younger students through the Henson Foundation. The more time I spent in those classrooms, the more I kept asking one question: why doesn't Sarasota have this?</p>
+      <p>In the fall of 2024 I wrote my answer down as a proposal, a Youth Entrepreneurship Initiative for Sarasota, and shared it on LinkedIn without expecting much. Then one evening in 2025 my phone rang. It was Richard George, President of Junior Achievement of Tampa Bay at the time. He had read it. That conversation led to an internship offer in December, a place on the team in January 2026, and 3DE opening its first Sarasota County schools this fall. Many people made that happen; I'm grateful to have been one of them.</p>
+    </div>
+  </article>
+</section>
+
+<!-- ===== Path / timeline ===== -->
+<section class="section path" id="path">
+  <header class="section-head reveal">
+    <p class="eyebrow">The road so far</p>
+    <h2>Where I've been</h2>
+  </header>
+  <ol class="trace">
+    <li class="stop reveal">
+      <span class="when">2026 – now</span>
+      <div class="card">
+        <h3>Partnership Engagement Manager &amp; Data Analyst</h3>
+        <p class="where">Junior Achievement of Tampa Bay</p>
+        <p>Partnerships and analytics for the 3DE Sarasota launch, plus CRM engineering, executive reporting and impact modelling across the organization.</p>
+      </div>
+    </li>
+    <li class="stop reveal">
+      <span class="when">2023 – now</span>
+      <div class="card">
+        <h3>Graduate Teaching Assistant</h3>
+        <p class="where">University of South Florida</p>
+        <p class="short">Helping 150+ students through Computer Architecture and Computer Networks.</p>
+      </div>
+    </li>
+    <li class="stop reveal">
+      <span class="when">Summer 2023</span>
+      <div class="card with-img">
+        <img src="assets/img/jabil-rig.webp" width="1300" height="975" loading="lazy" decoding="async" alt="A PLC evaluation rig in a clear acrylic enclosure on a lab bench">
+        <div>
+          <h3>PLC Engineering Intern</h3>
+          <p class="where">Jabil</p>
+          <p>Built a lower-cost PLC evaluation setup (OpenPLC on an ST board, Codesys on a Raspberry Pi 4) that held 99.9% reliability through a 500-hour stress test, with about 40% potential savings for customer projects.</p>
+        </div>
+      </div>
+    </li>
+    <li class="stop reveal">
+      <span class="when">2022 – 2023</span>
+      <div class="card">
+        <h3>Graduate Research Assistant</h3>
+        <p class="where">University of South Florida</p>
+        <p>Two research roles: interviewing and coding data for a mixed-methods study of Black executives and leadership development (now <a href="#writing">pending publication</a>), then a cybersecurity project where I built a GUI for analysing dark-web data.</p>
+      </div>
+    </li>
+    <li class="stop reveal">
+      <span class="when">Summer 2022</span>
+      <div class="card">
+        <h3>Client Experience Associate</h3>
+        <p class="where">Northwestern Mutual · through the Greater Sarasota Chamber's “Opportunities for All” program</p>
+        <p>The Chamber's summer internship program placed me at Northwestern Mutual, on the client side of financial planning. It taught me more about listening than any engineering course did, and it was my first real introduction to Sarasota's business community.</p>
+      </div>
+    </li>
+    <li class="stop reveal">
+      <span class="when">Fall 2021</span>
+      <div class="card">
+        <h3>Graduate school begins</h3>
+        <p class="where">University of South Florida · Kennedy Graduate Fellow</p>
+        <p>The start of master's degrees in Computer Science and in Entrepreneurship in Applied Technologies, and of a long, happy run as a USF Ambassador.</p>
+      </div>
+    </li>
+    <li class="stop reveal">
+      <span class="when">2018 – 2021</span>
+      <div class="card with-img">
+        <img src="assets/img/carrier.webp" width="1300" height="974" loading="lazy" decoding="async" alt="Freeman and a colleague smiling in front of an Edwards, United Technologies sign">
+        <div>
+          <h3>Embedded Firmware Engineer</h3>
+          <p class="where">Carrier (formerly United Technologies)</p>
+          <p>Fire and life-safety products. I worked on redesigning Analog Addressable I/O modules when their microcontroller reached end of life, and wrote firmware and diagnostic guides that helped move 5+ products into manufacturing.</p>
+        </div>
+      </div>
+    </li>
+    <li class="stop reveal">
+      <span class="when">May 2018</span>
+      <div class="card with-img">
+        <img src="assets/img/ksbe-trio.webp" width="1100" height="1188" loading="lazy" decoding="async" alt="Freeman in a colourful printed vest between two friends in suits, in front of a KSBE banner">
+        <div>
+          <h3>B.S. Electrical Engineering Technology, summa cum laude</h3>
+          <p class="where">Kennesaw State University</p>
+          <p>Where the solar tracker was born, where I tutored calculus and data structures, and where KSBE, our NSBE chapter, became family. KSU ran a short graduation story about me, “Leading by Example”, which is mostly about the people who helped me get there.</p>
+        </div>
+      </div>
+    </li>
+    <li class="stop reveal">
+      <span class="when">Yaoundé</span>
+      <div class="card">
+        <h3>Engineering foundations</h3>
+        <p class="where">PKFokam Institute of Excellence, Cameroon</p>
+        <p>Where I started studying electrical engineering, alongside a cohort I'm still proud of. Many of us went on to do things that still make me smile.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<!-- ===== Projects: rotating 3D carousel ===== -->
+<section class="section projects" id="projects">
+  <header class="section-head reveal">
+    <p class="eyebrow">Things I've built (or helped build)</p>
+    <h2>Projects</h2>
+    <p class="section-sub">A few of these are tools I use privately, so I'm sharing pictures and the thinking behind them rather than links. If one is relevant to your team, I'd be glad to walk you through it.</p>
+  </header>
+
+  <div class="carousel3d" id="carousel3d" aria-roledescription="carousel" aria-label="Projects">
+    <div class="stage">
+      <div class="ring3d" id="ring3d">
+
+        <button class="ptile" data-project="solaccess">
+          <img src="assets/img/solaccess-slide.webp" width="1400" height="787" loading="lazy" decoding="async" alt="">
+          <span class="ptag">Venture · energy</span>
+          <span class="ptitle">SOLAccess</span>
+          <span class="pline">Bringing light to the world, one country at a time</span>
+          <template class="pdetail">
+            <img src="assets/img/pitch-problem.webp" width="733" height="1100" alt="Freeman in a blue plaid suit presenting the problem slide of the SOLAccess pitch: frequent power outages in Cameroon">
+            <h3>SOLAccess</h3>
+            <p class="pmeta">Founder · pitched at Synapse Summit 2025 and USF pitch events</p>
+            <p>The mission is to bring light to the world, one country at a time, starting with Cameroon. After my talks in Tampa Bay, people from Haiti and many other countries have told me the same problem exists where they're from, and asked whether SOLAccess could come to them too. The answer is yes.</p>
+            <p>The idea: solar and battery systems sized for each region's climate, starting with Cameroon's (around two weeks of storage, so a long blackout isn't a crisis), software that tracks production and use and can sell spare energy back to the grid, and financing at 4.99% so families and small clinics can pay over time instead of up front.</p>
+            <p>It's still a work in progress. Most of my time has gone into the business model, the numbers, and listening to people who know far more about energy markets than I do.</p>
+            <ul class="ptech"><li>Business modelling</li><li>Financial forecasting</li><li>Solar + storage</li><li>Energy arbitrage</li></ul>
+          </template>
+        </button>
+
+        <button class="ptile" data-project="agriflow">
+          <span class="tile-svg" aria-hidden="true">
+            <svg viewBox="0 0 200 120"><rect class="t-box" x="8" y="44" width="40" height="30" rx="5"/><rect class="t-box" x="58" y="44" width="40" height="30" rx="5"/><rect class="t-box" x="108" y="44" width="40" height="30" rx="5"/><rect class="t-box" x="156" y="44" width="38" height="30" rx="5"/><path class="t-wire" d="M48 59 H58 M98 59 H108 M148 59 H156"/><text x="28" y="63" class="t-lbl">HDFS</text><text x="78" y="63" class="t-lbl">Spark</text><text x="128" y="63" class="t-lbl">Kafka</text><text x="175" y="63" class="t-lbl">Airflow</text></svg>
+          </span>
+          <span class="ptag">Course · Big Data</span>
+          <span class="ptitle">AgriFlow pipeline</span>
+          <span class="pline">From raw farm data to answers, batch and live</span>
+          <template class="pdetail">
+            <h3>AgriFlow: a big-data pipeline for agriculture</h3>
+            <p class="pmeta">ISM 6562 Big Data for Business · Spring 2026 · team project</p>
+            <p>Our team built an end-to-end pipeline around crop-yield and irrigation questions: raw files land in an HDFS data lake, Spark batch jobs clean and aggregate them, Kafka with Spark Structured Streaming handles live sensor-style feeds, and Airflow schedules the whole thing. Earlier in the course we stood up a sharded PostgreSQL warehouse in Docker to learn how data gets split and queried at scale.</p>
+            <p>The most useful lesson was humbling: most of the work is in making data trustworthy before it's fast.</p>
+            <ul class="ptech"><li>HDFS</li><li>Apache Spark</li><li>Kafka</li><li>Airflow</li><li>PostgreSQL sharding</li><li>Docker</li></ul>
+          </template>
+        </button>
+
+        <button class="ptile" data-project="frost">
+          <img src="assets/img/shot-frost-travel.webp" width="1200" height="750" loading="lazy" decoding="async" alt="">
+          <span class="ptag">Course · ISM 6225</span>
+          <span class="ptitle">Frost Travel</span>
+          <span class="pline">A travel site with an analytics view</span>
+          <template class="pdetail">
+            <img src="assets/img/shot-frost-travel.webp" width="1200" height="750" alt="Frost Travel website home page">
+            <h3>Frost Travel</h3>
+            <p class="pmeta">ISM 6225 Application Development for Analytics · Fall 2026 · hosted on GitHub Pages</p>
+            <p>A responsive travel website built to practise front-end look and feel, with a companion analytics page that turns booking-style data into charts a manager could act on.</p>
+            <img src="assets/img/shot-frost-analytics.webp" width="1200" height="750" alt="Frost Travel analytics page with charts">
+            <p><a class="text-link" href="https://ftalla18.github.io/Assignment_LookAndFeel/" target="_blank" rel="noopener noreferrer">Visit the live site <span aria-hidden="true">↗</span></a></p>
+            <ul class="ptech"><li>HTML · CSS · JS</li><li>Responsive design</li><li>Data visualization</li><li>GitHub Pages</li></ul>
+          </template>
+        </button>
+
+        <button class="ptile" data-project="registration">
+          <img src="assets/img/shot-registration.webp" width="1200" height="750" loading="lazy" decoding="async" alt="">
+          <span class="ptag">Course · ISM 6225</span>
+          <span class="ptitle">Student registration system</span>
+          <span class="pline">Flask + SQLite, built to be simple</span>
+          <template class="pdetail">
+            <img src="assets/img/shot-registration.webp" width="1200" height="750" alt="University student registration system web app">
+            <h3>University Student Registration System</h3>
+            <p class="pmeta">ISM 6225 Application Development for Analytics · Fall 2026</p>
+            <p>A small web app for managing students, courses and enrolments: full create, read, update and delete over a SQLite database, with a Flask back end and clean server-rendered pages. Small on purpose, so every query and form is easy to reason about.</p>
+            <ul class="ptech"><li>Python · Flask</li><li>SQLite</li><li>CRUD</li><li>Jinja templates</li></ul>
+          </template>
+        </button>
+
+        <button class="ptile" data-project="tracker">
+          <span class="tile-svg" aria-hidden="true">
+            <svg viewBox="0 0 200 120"><circle class="t-sun" cx="40" cy="30" r="12"/><line class="t-post" x1="100" y1="74" x2="100" y2="112"/><g class="t-panel"><rect x="62" y="64" width="76" height="10" rx="2"/></g><line class="t-ground" x1="20" y1="112" x2="180" y2="112"/></svg>
+          </span>
+          <span class="ptag">School · KSU</span>
+          <span class="ptitle">Solar tracker</span>
+          <span class="pline">A panel that turns to face the sun</span>
+          <template class="pdetail">
+            <img src="assets/img/ksu-circuit.webp" width="900" height="781" alt="Freeman wiring a circuit board in a lab">
+            <h3>Solar tracker</h3>
+            <p class="pmeta">Team project · Digital Systems III, Kennesaw State</p>
+            <p>A small prototype that compares light-dependent resistors on either side of the panel and drives a geared motor until they balance, so the panel keeps facing the sun through the day. A Raspberry Pi 3 ran the control loop, and a supercapacitor bank charged from the panel kept it alive when clouds rolled in.</p>
+            <ul class="ptech"><li>Raspberry Pi 3</li><li>LDR sensing</li><li>Motor control</li><li>Supercapacitor backup</li></ul>
+          </template>
+        </button>
+
+        <button class="ptile" data-project="plc">
+          <img src="assets/img/jabil-rig.webp" width="1300" height="975" loading="lazy" decoding="async" alt="">
+          <span class="ptag">Internship · Jabil</span>
+          <span class="ptitle">PLC evaluation system</span>
+          <span class="pline">Industrial control on low-cost hardware</span>
+          <template class="pdetail">
+            <img src="assets/img/jabil-team.webp" width="825" height="1100" alt="Freeman with a colleague at a lab bench at Jabil">
+            <h3>PLC evaluation system</h3>
+            <p class="pmeta">Jabil · PLC Engineering Intern</p>
+            <p>Could inexpensive boards do the job of a full PLC for some customer projects? I built and validated a ladder-logic temperature-control solution on OpenPLC (ST board) and Codesys (Raspberry Pi 4). It held 99.9% operational reliability over a 500-hour stress test, pointing to about 40% potential cost savings.</p>
+            <ul class="ptech"><li>Ladder logic</li><li>OpenPLC</li><li>Codesys</li><li>Reliability testing</li></ul>
+          </template>
+        </button>
+
+        <button class="ptile" data-project="pipeline">
+          <span class="tile-svg" aria-hidden="true">
+            <svg viewBox="0 0 200 120"><rect class="t-box" x="12" y="18" width="60" height="30" rx="6"/><rect class="t-box" x="128" y="18" width="60" height="30" rx="6"/><rect class="t-box" x="70" y="76" width="60" height="30" rx="6"/><path class="t-wire" d="M72 33 H128 M158 48 V62 H100 V76 M42 48 V62 H100"/></svg>
+          </span>
+          <span class="ptag">Work · JA</span>
+          <span class="ptitle">JA analytics</span>
+          <span class="pline">Pipelines, dashboards and an impact model</span>
+          <template class="pdetail">
+            <h3>Analytics at Junior Achievement</h3>
+            <p class="pmeta">Junior Achievement of Tampa Bay · 2026</p>
+            <p><strong>Pipelines.</strong> A Python process that pulls gifts and pledges from Blackbaud CRM, reconciles them against Sage Intacct and prepares month-end imports, with a written guide so anyone on the team can run it.</p>
+            <p><strong>Dashboards.</strong> Executive views built over live OData queries: pledge status, initiatives that are falling behind, upcoming installments and giving-level changes, so leaders see problems while there's still time to act.</p>
+            <p><strong>Impact model.</strong> A cross-school statistical model of 3DE outcomes across several districts: baseline-adjusted growth, dozens of correlations, data-quality flags, and summary statistics that are safe to share with partners.</p>
+            <p>No screenshots on purpose: this work touches donor and student data, and that stays private.</p>
+            <ul class="ptech"><li>Python</li><li>OData</li><li>Blackbaud CRM</li><li>Sage Intacct</li><li>Statistics</li><li>Data quality</li></ul>
+          </template>
+        </button>
+
+        <button class="ptile" data-project="firmware">
+          <img src="assets/img/carrier.webp" width="1300" height="974" loading="lazy" decoding="async" alt="">
+          <span class="ptag">Work · Carrier</span>
+          <span class="ptitle">Addressable I/O redesign</span>
+          <span class="pline">Keeping a product line alive</span>
+          <template class="pdetail">
+            <h3>Analog Addressable I/O redesign</h3>
+            <p class="pmeta">Carrier (formerly United Technologies) · Embedded Firmware Engineer</p>
+            <p>When the microcontroller inside a family of fire-safety I/O modules reached end of life, the product line ($10M+) needed a redesign without missing a beat on safety compliance. I worked on the firmware and validation, and the redesign cut time-to-market by about 30%.</p>
+            <p>I also wrote embedded C and diagnostic guides that helped move 5+ products into manufacturing, with setup time down about 23%.</p>
+            <ul class="ptech"><li>Embedded C</li><li>Microcontrollers</li><li>Functional safety</li><li>Validation</li></ul>
+          </template>
+        </button>
+
+        <button class="ptile" data-project="ratrace">
+          <img src="assets/img/shot-cashflow-web.webp" width="1200" height="750" loading="lazy" decoding="async" alt="">
+          <span class="ptag">Side project</span>
+          <span class="ptitle">Rat Race Royale</span>
+          <span class="pline">A financial-literacy board game</span>
+          <template class="pdetail">
+            <img src="assets/img/shot-cashflow-web.webp" width="1200" height="750" alt="Rat Race Royale start screen with options to play, host or join a game">
+            <h3>Rat Race Royale</h3>
+            <p class="pmeta">Side project · multiplayer, in the browser</p>
+            <p>A game about getting out of the paycheck-to-paycheck loop. Each player gets a realistic life (a job or no job, a city, rent or a mortgage, maybe kids), and wins when passive income covers their expenses. Salaries come from Bureau of Labor Statistics data and taxes follow current IRS brackets, so the lessons carry over to real life.</p>
+            <ul class="ptech"><li>JavaScript</li><li>Real-time multiplayer</li><li>Tax modelling</li><li>Game design</li></ul>
+          </template>
+        </button>
+
+        <button class="ptile" data-project="qft">
+          <img src="assets/img/shot-q-ft.webp" width="1200" height="750" loading="lazy" decoding="async" alt="">
+          <span class="ptag">Side project</span>
+          <span class="ptitle">Q-FT</span>
+          <span class="pline">File tools that never upload your files</span>
+          <template class="pdetail">
+            <img src="assets/img/shot-q-ft.webp" width="1200" height="750" alt="Q-FT home page: convert any file, no subscription">
+            <h3>Q-FT · Quick File Tools</h3>
+            <p class="pmeta">Side project · privacy-first web tools</p>
+            <p>About fifty PDF, image, audio and video tools that run entirely in the browser, so nothing ever leaves your device. The photo enhancer runs a Real-ESRGAN model through ONNX Runtime Web (WebGPU or WebAssembly), and the PDF tools stitch together pdf-lib, PDF.js, qpdf and Tesseract OCR.</p>
+            <p>I built it because I didn't love uploading personal documents to random websites.</p>
+            <ul class="ptech"><li>ONNX Runtime Web</li><li>WebAssembly</li><li>Web Workers</li><li>Privacy by design</li></ul>
+          </template>
+        </button>
+
+        <button class="ptile" data-project="carvalue">
+          <img src="assets/img/shot-carvalue-frontier.webp" width="1120" height="700" loading="lazy" decoding="async" alt="">
+          <span class="ptag">Side project · analytics</span>
+          <span class="ptitle">CarValue Optimizer</span>
+          <span class="pline">An efficient frontier for buying a used car</span>
+          <template class="pdetail">
+            <img src="assets/img/shot-carvalue.webp" width="1200" height="750" alt="CarValue Optimizer home page: Which car is the better deal?">
+            <h3>CarValue Optimizer</h3>
+            <p class="pmeta">Side project · portfolio theory, applied to the car lot</p>
+            <p>Buying a used car is a risk-versus-return decision, so I treated it like one. You enter the cars you're considering, and the app scores each on price, condition, history, mileage, age and public NHTSA safety recalls. It adds likely repair costs to get a <em>true cost</em>, then ranks the cars using weights you can tune.</p>
+            <p>The heart of it is an efficient frontier, borrowed from investing: every car is plotted by cost per remaining mile against risk. Cars that another car beats on both are flagged as dominated, and the rest form the frontier of smart trade-offs. It started as a Python notebook and grew into a full web app with D3 charts and a downloadable PDF report.</p>
+            <img src="assets/img/shot-carvalue-frontier.webp" width="1120" height="700" alt="Efficient frontier chart comparing four sample cars by risk and cost per remaining mile">
+            <ul class="ptech"><li>JavaScript · D3.js</li><li>Multi-criteria scoring</li><li>Efficient frontier</li><li>NHTSA open data</li><li>Python (v1)</li></ul>
+          </template>
+        </button>
+
+        <button class="ptile" data-project="options">
+          <img src="assets/img/shot-options-rebound.webp" width="1200" height="750" loading="lazy" decoding="async" alt="">
+          <span class="ptag">Side project</span>
+          <span class="ptitle">Options Rebound</span>
+          <span class="pline">An options analytics dashboard</span>
+          <template class="pdetail">
+            <img src="assets/img/shot-options-rebound.webp" width="1200" height="750" alt="Options Rebound dashboard with market gauges and a scatter chart">
+            <h3>Options Rebound</h3>
+            <p class="pmeta">Side project · personal finance analytics</p>
+            <p>A dashboard that asks a simple question: if a beaten-down stock recovers part of the way, which call options pay off, and what do I lose if it doesn't? It shows Greeks, payoff curves with time and volatility sliders, an efficient-frontier view of a portfolio, and a market-mood gauge.</p>
+            <ul class="ptech"><li>Python</li><li>Black-Scholes</li><li>Portfolio optimization</li><li>Data visualization</li></ul>
+          </template>
+        </button>
+
+        <button class="ptile" data-project="frontier">
+          <img src="assets/img/frontier.webp" width="1300" height="852" loading="lazy" decoding="async" alt="">
+          <span class="ptag">Analytics</span>
+          <span class="ptitle">Portfolio optimizer</span>
+          <span class="pline">Efficient frontiers, ten versions in</span>
+          <template class="pdetail">
+            <img src="assets/img/frontier.webp" width="1300" height="852" alt="Efficient frontier chart with an allocation pie and risk charts">
+            <h3>Portfolio optimizer</h3>
+            <p class="pmeta">Analytics · personal project</p>
+            <p>Monte Carlo and mean-variance optimization over a set of ETFs: efficient frontier, rolling Sharpe ratios, drawdowns, correlation heatmaps and risk budgets. I'm on version ten, and every version mostly taught me what I got wrong in the last one.</p>
+            <ul class="ptech"><li>Python</li><li>NumPy · pandas</li><li>Monte Carlo</li><li>Matplotlib</li></ul>
+          </template>
+        </button>
+
+        <button class="ptile" data-project="websites">
+          <img src="assets/img/shot-tpfils-services.webp" width="1200" height="750" loading="lazy" decoding="async" alt="">
+          <span class="ptag">Community</span>
+          <span class="ptitle">Websites for small businesses</span>
+          <span class="pline">With assistants that only say what's true</span>
+          <template class="pdetail">
+            <div class="mini-grid">
+              <img src="assets/img/shot-tpfils-services.webp" width="1200" height="750" alt="Website for a logistics company at the Port of Douala, in French">
+              <img src="assets/img/shot-revauto.webp" width="1200" height="750" alt="Website for a family-owned auto body shop in Sarasota">
+              <img src="assets/img/shot-churo-site.webp" width="1200" height="750" alt="Website for a local car rental business">
+              <img src="assets/img/shot-elevated-massage-wellness.webp" width="1200" height="750" alt="Redesign preview for a recovery clinic">
+            </div>
+            <h3>Websites for small businesses</h3>
+            <p class="pmeta">Community · built with and for the owners</p>
+            <p>A logistics company at the Port of Douala (French and English), a family-owned collision shop and a car-rental business in Sarasota, and a redesign preview for a recovery clinic. Each one has a small assistant that answers only from the business's own information. It never makes up a price; it hands you to a person instead.</p>
+            <p>No monthly fees, no API keys, nothing for the owners to babysit.</p>
+            <ul class="ptech"><li>HTML · CSS · JS</li><li>Accessibility</li><li>Bilingual content</li><li>Rule-based assistants</li></ul>
+          </template>
+        </button>
+
+      </div>
+    </div>
+    <div class="carousel-controls">
+      <button class="round" id="ring-prev" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <p class="carousel-status" id="ring-status" aria-live="polite"></p>
+      <button class="round" id="ring-next" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="hint">Tap a tile to read more.</p>
+  </div>
+
+  <dialog class="pdialog" id="pdialog" aria-labelledby="pdialog-title">
+    <button class="pclose" id="pclose" aria-label="Close">×</button>
+    <div class="pbody" id="pbody"></div>
+    <p class="pnote">Want a walkthrough? <a href="#contact" id="pdialog-contact">Reach out</a> and I'll happily show you how it works.</p>
+  </dialog>
+</section>
+
+<!-- ===== Writing & research ===== -->
+<section class="section writing" id="writing">
+  <header class="section-head reveal">
+    <p class="eyebrow">On the page</p>
+    <h2>Writing &amp; research</h2>
+  </header>
+  <div class="writing-grid">
+    <article class="wcard reveal">
+      <span class="status">Pending publication</span>
+      <h3>Exploring the Characteristics of Black Executives: A Mixed Methods Study Characterizing Corporate Leadership Skills, Racial Equity Priorities, and Leadership Development Through Video Games</h3>
+      <p class="byline">Co-author, with a University of South Florida research team led by Dr. Tempestt Neal</p>
+      <p>We interviewed and surveyed 31 Black executives and professional leaders about what helped them rise and what stood in the way. Team building, early leadership experience and mentorship came up again and again, and so did a gap: racial-equity efforts seemed to be a lower priority in larger organizations than in smaller ones. The study also asks whether well-designed video games could help young people practise leadership.</p>
+      <p>I'll link the paper here once it's published.</p>
+    </article>
+    <article class="wcard book reveal">
+      <span class="status">Book in progress</span>
+      <h3>The Light Keeper <span class="byline">(working title)</span></h3>
+      <p class="byline">Kofi's story</p>
+      <p>Kofi's story starts on an ordinary evening in Douala, when a power cut closes a clinic's doors and costs him someone he loves. It follows the promise he makes that night, to bring light back, across engineering school, a new country and the slow, unglamorous work of keeping it.</p>
+      <p>For anyone carrying a goal bigger than their circumstances.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===== Press & speaking ===== -->
+<section class="section press" id="press">
+  <header class="section-head reveal">
+    <p class="eyebrow">Kind words from others</p>
+    <h2>Press &amp; speaking</h2>
+    <p class="section-sub">I'm a little shy about this section. These are stories other people were generous enough to tell, and a few rooms I was lucky to speak in.</p>
+  </header>
+
+  <div class="synapse reveal">
+    <div class="slideshow" id="slideshow" aria-roledescription="carousel" aria-label="Synapse Summit 2025 photos">
+      <figure class="slide is-active"><img src="assets/img/synapse-1.webp" width="1400" height="788" loading="lazy" decoding="async" alt="Freeman speaking with a microphone in front of tall windows at Synapse Summit 2025"></figure>
+      <figure class="slide"><img src="assets/img/synapse-2.webp" width="1400" height="788" loading="lazy" decoding="async" alt="Close-up of Freeman mid-sentence holding a microphone"></figure>
+      <figure class="slide"><img src="assets/img/synapse-4.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Freeman presenting to a seated audience at Synapse"></figure>
+      <figure class="slide"><img src="assets/img/synapse-3.webp" width="481" height="640" loading="lazy" decoding="async" alt="Freeman on stage beside a slide titled In closing"></figure>
+      <figure class="slide"><img src="assets/img/solaccess-pitch.webp" width="733" height="1100" loading="lazy" decoding="async" alt="Freeman pitching SOLAccess at a USF sustainability pitch event"></figure>
+      <div class="slide-dots" id="slide-dots" role="group" aria-label="Choose a photo"></div>
+      <button class="slide-pause" id="slide-pause" aria-pressed="false" aria-label="Pause slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M7 5l12 7-12 7z"/></svg></button>
+    </div>
+    <div class="synapse-text">
+      <p class="eyebrow">Synapse Summit 2025 · Raymond James Stadium, Tampa</p>
+      <h3>“Solar Power as a Catalyst for Change”</h3>
+      <p>I was invited to tell the SOLAccess story in one of the USF Muma College of Business sessions: why reliable power matters for clinics, jobs and small businesses, and what I've learned trying to build something about it.</p>
+      <figure class="phone-video">
+        <video id="synapse-video" controls playsinline preload="none" poster="assets/img/synapse-poster.webp" width="360" height="640" controlslist="nodownload noremoteplayback" disablepictureinpicture aria-describedby="synapse-video-cap">
+          <source src="assets/video/synapse-summit-2025.mp4" type="video/mp4">
+          Your browser can't play this video here.
+        </video>
+        <figcaption id="synapse-video-cap">The Synapse Summit 2025 recap (37&nbsp;s). Tap to play.</figcaption>
+      </figure>
+      <a class="text-link" href="https://www.usf.edu/business/news/2025/synapse2025.aspx" target="_blank" rel="noopener noreferrer">USF Muma recap of Synapse 2025 <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+
+  <div class="press-orbit">
+    <article class="ptile2 pa reveal">
+      <img class="thumb" src="assets/img/bn9-tv.webp" width="440" height="303" loading="lazy" decoding="async" alt="Freeman's Bay News 9 segment on a television">
+      <span class="outlet">Bay News 9 · May 2023</span>
+      <h3>USF student works to fix home country's electricity issues</h3>
+      <p>Jeff Butera's piece, with video, on bringing reliable solar power to homes and clinics.</p>
+      <a class="text-link" href="https://baynews9.com/fl/tampa/news/2023/05/09/usf-student-s-goal--solve-his-home-country-s-electricity-issue" target="_blank" rel="noopener noreferrer">Read &amp; watch <span aria-hidden="true">↗</span></a>
+    </article>
+    <div class="press-hub">
+      <article class="ptile2 hub f1 reveal">
+      <div class="yt" id="yt-boundless" data-id="5Q-3vdTPQgI">
+      <img src="assets/img/boundless-poster.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Still from the USF Boundless Bulls video about Freeman">
+      <button class="yt-play" aria-label="Play the Boundless Bulls video (loads YouTube)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+      <p class="yt-note">Plays from YouTube (privacy-enhanced mode) only after you press play.</p>
+      </div>
+      <div>
+      <span class="outlet">USF · Boundless Bulls · Feb 2023</span>
+      <h3>Freeman Talla strives to help prevent power outages in Cameroon, Africa</h3>
+      <p>USF's spotlight series, with a short video filmed on the Sarasota-Manatee campus.</p>
+      <a class="text-link" href="https://www.usf.edu/news/2023/freeman-talla-strives-to-help-prevent-power-outages-in-cameroon-africa.aspx" target="_blank" rel="noopener noreferrer">Read the story <span aria-hidden="true">↗</span></a>
+      </div>
+      </article>
+    </div>
+    <article class="ptile2 pb reveal">
+      <img class="thumb" src="assets/img/md-podium.webp" width="1400" height="933" loading="lazy" decoding="async" alt="Freeman at the podium at the USF Muma College of Business scholarship luncheon">
+      <span class="outlet">USF Muma · Jan 2025</span>
+      <h3>“A Million Dreams” scholarship luncheon</h3>
+      <p>Student speaker, thanking donors and sharing Tata Virginie's story.</p>
+      <a class="text-link" href="https://www.usf.edu/business/news/2025/01-24-scholarship-luncheon.aspx" target="_blank" rel="noopener noreferrer">Read the Muma story <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="ptile2 pc reveal">
+      <img class="thumb" src="assets/img/tata-virginie.webp" width="614" height="992" loading="lazy" decoding="async" alt="Portrait of Tata Virginie, Freeman's aunt">
+      <span class="outlet">USF World · Globull Lens · Aug 2025</span>
+      <h3>My Greatest Inspiration: A Light in the Darkness</h3>
+      <p>Something I wrote, for once: about my aunt, and turning grief into something that helps.</p>
+      <a class="text-link" href="https://www.usf.edu/world/international-student-support/engagement-and-events/newsletter.aspx" target="_blank" rel="noopener noreferrer">Read the newsletter <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="ptile2 pd reveal">
+      <img class="thumb" src="assets/img/podium.webp" width="1300" height="865" loading="lazy" decoding="async" alt="Freeman speaking at a podium in a blue plaid suit">
+      <span class="outlet">USF Alumni Association · Sept 2024</span>
+      <h3>Alumni Association scholarship luncheon</h3>
+      <p>My first time thanking scholarship donors from the stage, on behalf of students like me.</p>
+      <a class="text-link" href="https://usfalumni.org/scholarships" target="_blank" rel="noopener noreferrer">About the scholarships <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="ptile2 pe reveal">
+      <img class="thumb" src="assets/img/g-amb-1.webp" width="1300" height="975" loading="lazy" decoding="async" alt="Freeman with USF President Rhea Law">
+      <span class="outlet">USF Sarasota-Manatee · Jan 2023</span>
+      <h3>A reception for President Rhea Law's inauguration</h3>
+      <p>The Find Your Rhythm Tap Club, which I helped start, got to perform.</p>
+      <a class="text-link" href="https://www.sarasotamanatee.usf.edu/news/2023/usf-president-reception.aspx" target="_blank" rel="noopener noreferrer">Read on usf.edu <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="ptile2 pf reveal">
+      <img class="thumb" src="assets/img/ksu-circuit.webp" width="900" height="781" loading="lazy" decoding="async" alt="Freeman wiring a circuit board in a Kennesaw State lab">
+      <span class="outlet">Kennesaw State · May 2018</span>
+      <h3>Leading by Example</h3>
+      <p>A graduation story about growing up the eldest and leaving Cameroon to study.</p>
+      <a class="text-link" href="https://www.kennesaw.edu/news/stories/2018/graduate_electrical_engineering_technology.php" target="_blank" rel="noopener noreferrer">Read on kennesaw.edu <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="ptile2 pg reveal">
+      <img class="thumb" src="assets/img/engage-2.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Freeman at a Sarasota Chamber of Commerce awards luncheon">
+      <span class="outlet">Greater Sarasota Chamber</span>
+      <h3>Celebrate Outstanding Leadership luncheon</h3>
+      <p>A room full of Sarasota's community leaders, and the quiet work that holds a region together.</p>
+      <a class="text-link" href="https://sarasotachamber.com/celebrate-outstanding-leadership-awards.html" target="_blank" rel="noopener noreferrer">About the awards <span aria-hidden="true">↗</span></a>
+    </article>
+  </div>
+</section>
+
+<!-- ===== Awards ===== -->
+<section class="section awards" id="awards">
+  <header class="section-head reveal">
+    <p class="eyebrow">Recognition I'm grateful for</p>
+    <h2>Awards &amp; certifications</h2>
+  </header>
+
+  <div class="shelf reveal" aria-label="Trophy shelf">
+    <figure class="trophy"><img src="assets/img/trophy-nault.webp" width="1100" height="897" loading="lazy" decoding="async" alt="Innovation Engagement Award from the USF Nault Center"><figcaption>Innovation Engagement Award · 2025</figcaption></figure>
+    <figure class="trophy"><img src="assets/img/trophy-spirit.webp" width="946" height="1000" loading="lazy" decoding="async" alt="The Spirit of USF award from the USF Ambassadors"><figcaption>The Spirit of USF · 2024</figcaption></figure>
+    <figure class="trophy"><img src="assets/img/trophy-leader.webp" width="952" height="1000" loading="lazy" decoding="async" alt="Outstanding Student Leader award from USF Sarasota-Manatee"><figcaption>Outstanding Student Leader · 2022–23</figcaption></figure>
+    <figure class="trophy"><img src="assets/img/trophy-chamber.webp" width="875" height="1000" loading="lazy" decoding="async" alt="Opportunities for All internship program award from the Greater Sarasota Chamber"><figcaption>Opportunities for All · 2022</figcaption></figure>
+  </div>
+
+  <ul class="hexes">
+    <li class="hex reveal"><span class="yr">2025</span><strong>SnowPro Associate</strong><span>Snowflake · platform certification</span></li>
+    <li class="hex reveal"><span class="yr">2025</span><strong>Innovation Engagement Award</strong><span>USF Nault Center, for engagement and dedication to innovation in Spring 2025, volunteering with 3DE across Tampa Bay</span></li>
+    <li class="hex reveal"><span class="yr">Feb 2025</span><strong>Outstanding Ambassador of the Month</strong><span>USF Ambassadors</span></li>
+    <li class="hex reveal"><span class="yr">2025</span><strong>Featured Speaker</strong><span>Muma “A Million Dreams” Scholarship Luncheon</span></li>
+    <li class="hex reveal"><span class="yr">2024</span><strong>The Spirit of USF</strong><span>USF Ambassadors, for outstanding service</span></li>
+    <li class="hex reveal"><span class="yr">2024</span><strong>Featured Speaker</strong><span>USF Alumni Association Scholarship Luncheon</span></li>
+    <li class="hex reveal"><span class="yr">2024</span><strong>2nd Place</strong><span>TiE University Regional Pitch, with SmartScale Analytics</span></li>
+    <li class="hex reveal"><span class="yr">2024</span><strong>Winning team</strong><span>STEM/SHIFT Innovation Summit</span></li>
+    <li class="hex reveal"><span class="yr">Nov 2023</span><strong>1st Place, statewide</strong><span>Daveler Competition, with the Nault Center Student Advisory Board team</span></li>
+    <li class="hex reveal"><span class="yr">2023</span><strong>Outstanding Student Leader</strong><span>USF Sarasota-Manatee, 2022–23</span></li>
+    <li class="hex reveal"><span class="yr">2023</span><strong>Boundless Bull</strong><span>USF Sarasota-Manatee spotlight</span></li>
+    <li class="hex reveal"><span class="yr">2023</span><strong>NASA T2U</strong><span>Certificate of Achievement</span></li>
+    <li class="hex reveal"><span class="yr">USF</span><strong>Order of the Golden Brahman</strong><span>University of South Florida honor society</span></li>
+    <li class="hex reveal"><span class="yr">2022</span><strong>Opportunities for All</strong><span>Greater Sarasota Chamber Summer Internship Program, placed at Northwestern Mutual</span></li>
+    <li class="hex reveal"><span class="yr">2021</span><strong>Kennedy Graduate Fellow</strong><span>University of South Florida</span></li>
+    <li class="hex reveal"><span class="yr">2021</span><strong>3rd Place</strong><span>Open Mic Pitch Competition, USF Muma</span></li>
+    <li class="hex reveal"><span class="yr">2018</span><strong>Summa cum laude</strong><span>Kennesaw State University</span></li>
+    <li class="hex reveal"><span class="yr">2018</span><strong>Engineer-In-Training</strong><span>Georgia State Board of Engineers &amp; Land Surveyors</span></li>
+  </ul>
+
+  <div class="award-photos">
+    <figure class="award-photo reveal">
+      <img src="assets/img/tie.webp" width="1300" height="975" loading="lazy" decoding="async" alt="Freeman and two teammates holding a large prize check at the TiE pitch competition">
+      <figcaption>TiE University regional pitch, 2024, with the SmartScale Analytics team.</figcaption>
+    </figure>
+    <figure class="award-photo reveal">
+      <img src="assets/img/engage-1.webp" width="1100" height="1100" loading="lazy" decoding="async" alt="Freeman between Dan Sidler and Heather Kasten in front of a Leadership Sarasota backdrop">
+      <figcaption>With Dan Sidler and Heather Kasten of the Greater Sarasota Chamber of Commerce at the Chamber's Outstanding Leadership Awards.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===== Giving back ===== -->
+<section class="section giving" id="giving">
+  <header class="section-head reveal">
+    <p class="eyebrow">Showing up</p>
+    <h2>Giving back</h2>
+    <p class="section-sub">Mentoring with Junior Achievement's 3DE program since 2022, reading with the Henson Foundation, and years with the USF Ambassadors. Tap a stack to open it. Students' faces are blurred or left out on purpose: their stories are theirs to share.</p>
+  </header>
+
+  <div class="clusters">
+    <button class="cluster reveal" aria-haspopup="dialog">
+      <span class="stack"><img src="assets/img/partners.webp" width="1044" height="1100" loading="lazy" decoding="async" alt=""><img src="assets/img/g-sar-1.webp" width="1300" height="979" loading="lazy" decoding="async" alt=""><img src="assets/img/g-sar-2.webp" width="1300" height="1077" loading="lazy" decoding="async" alt=""><span class="c-count">4</span></span>
+      <span class="c-title">Bringing 3DE to Sarasota</span>
+      <span class="c-meta">2026 · partners &amp; judges</span>
+      <template>
+        <div class="c-text"><p>The first year of 3DE in Sarasota County: partners who said yes early, judging panels, and many conversations about what local students need.</p></div>
+        <figure><img src="assets/img/partners.webp" width="1044" height="1100" alt="Freeman between two partner representatives outside a building"><figcaption>With partners at the launch</figcaption></figure>
+        <figure><img src="assets/img/g-sar-1.webp" width="1300" height="979" alt="A group of judges and business partners at a Sarasota case challenge"><figcaption>Judges and partners at a case challenge</figcaption></figure>
+        <figure><img src="assets/img/g-sar-2.webp" width="1300" height="1077" alt="A partner panel at Mote Marine"><figcaption>A partner panel at Mote Marine</figcaption></figure>
+        <figure><img src="assets/img/g-sar-3.webp" width="825" height="1100" alt="Freeman taking a selfie with a partner"><figcaption>A quick selfie between sessions</figcaption></figure>
+      </template>
+    </button>
+
+    <button class="cluster reveal" aria-haspopup="dialog">
+      <span class="stack"><img src="assets/img/teaching.webp" width="765" height="1100" loading="lazy" decoding="async" alt=""><img src="assets/img/judge-panel.webp" width="1300" height="975" loading="lazy" decoding="async" alt=""><img src="assets/img/g-tpa-1.webp" width="1300" height="975" loading="lazy" decoding="async" alt=""><span class="c-count">5</span></span>
+      <span class="c-title">Tampa Bay classrooms</span>
+      <span class="c-meta">2022 – 2025 · coaching &amp; judging</span>
+      <template>
+        <div class="c-text"><p>Coaching days and case challenges at high schools across Tampa Bay. These are the visits that made me ask why Sarasota didn't have the same thing.</p></div>
+        <figure><img src="assets/img/teaching.webp" width="765" height="1100" alt="Freeman at the front of a classroom during a 3DE session"><figcaption>A 3DE coaching day</figcaption></figure>
+        <figure><img src="assets/img/judge-panel.webp" width="1300" height="975" alt="Freeman speaking beside a teacher at a 3DE case challenge"><figcaption>Case challenge, St. Pete</figcaption></figure>
+        <figure><img src="assets/img/g-tpa-1.webp" width="1300" height="975" alt="Freeman with a teacher in front of a 3DE banner at Gibbs High"><figcaption>With a teacher at Gibbs High</figcaption></figure>
+        <figure><img src="assets/img/g-tpa-3.webp" width="1300" height="975" alt="Freeman coaching a student team, students' faces blurred"><figcaption>Coaching a team in Hillsborough County</figcaption></figure>
+        <figure><img src="assets/img/g-jud-1.webp" width="800" height="1200" alt="Freeman with fellow judges at a case challenge"><figcaption>Judging day, Carrollwood</figcaption></figure>
+      </template>
+    </button>
+
+    <button class="cluster reveal" aria-haspopup="dialog">
+      <span class="stack"><img src="assets/img/ambassadors.webp" width="1170" height="790" loading="lazy" decoding="async" alt=""><img src="assets/img/g-amb-1.webp" width="1300" height="975" loading="lazy" decoding="async" alt=""><img src="assets/img/g-amb-3.webp" width="1300" height="868" loading="lazy" decoding="async" alt=""><span class="c-count">5</span></span>
+      <span class="c-title">USF Ambassadors</span>
+      <span class="c-meta">2021 – today · Director of Administration</span>
+      <template>
+        <div class="c-text"><p>I joined the USF Ambassadors in 2021 and never quite left. I now serve as Director of Administration, and as far as I know I'm the only graduate student on the team.</p><p>The ambassadors also put me on stages I never expected. I helped start the Find Your Rhythm Tap Club, which performed at USF Sarasota-Manatee's reception celebrating President Rhea Law's inauguration.</p></div>
+        <figure><img src="assets/img/ambassadors.webp" width="1170" height="790" alt="Freeman and a fellow ambassador in green blazers making the Go Bulls hand sign"><figcaption>Green blazers, Go Bulls</figcaption></figure>
+        <figure><img src="assets/img/g-amb-1.webp" width="1300" height="975" alt="Freeman with USF President Rhea Law"><figcaption>With President Rhea Law</figcaption></figure>
+        <figure><img src="assets/img/g-amb-2.webp" width="825" height="1100" alt="Freeman with President Law at Gasparilla"><figcaption>Gasparilla with President Law</figcaption></figure>
+        <figure><img src="assets/img/honors.webp" width="1300" height="975" alt="A group of USF Ambassadors at the Judy Genshaft Honors College"><figcaption>The crew at the Honors College</figcaption></figure>
+        <figure><img src="assets/img/g-amb-3.webp" width="1300" height="868" alt="Freeman with Rocky the Bull"><figcaption>With Rocky the Bull</figcaption></figure>
+      </template>
+    </button>
+
+    <button class="cluster reveal" aria-haspopup="dialog">
+      <span class="stack"><img src="assets/img/podium.webp" width="1300" height="865" loading="lazy" decoding="async" alt=""><img src="assets/img/md-wide.webp" width="950" height="1100" loading="lazy" decoding="async" alt=""><img src="assets/img/luncheon.webp" width="1170" height="798" loading="lazy" decoding="async" alt=""><span class="c-count">6</span></span>
+      <span class="c-title">Scholarship luncheons</span>
+      <span class="c-meta">2024 &amp; 2025 · thanking donors</span>
+      <template>
+        <div class="c-text"><p>Twice I've had the honour of thanking scholarship donors on behalf of students: at the USF Alumni Association luncheon in September 2024, and at the Muma College of Business “A Million Dreams” luncheon in January 2025, where I shared Tata Virginie's story.</p></div>
+        <figure><img src="assets/img/podium.webp" width="1300" height="865" alt="Freeman speaking at a podium in a blue plaid suit"><figcaption>Alumni Association luncheon, 2024</figcaption></figure>
+        <figure><img src="assets/img/g-lun-1.webp" width="1300" height="865" alt="Freeman at the USF Alumni Association scholarship luncheon"><figcaption>Alumni Association luncheon, 2024</figcaption></figure>
+        <figure><img src="assets/img/md-wide.webp" width="950" height="1100" alt="Freeman at the podium under a screen reading A Million Dreams"><figcaption>“A Million Dreams”, 2025</figcaption></figure>
+        <figure><img src="assets/img/md-tata.webp" width="1400" height="933" alt="A full ballroom, with a portrait of Tata Virginie on the big screen above the stage"><figcaption>Tata Virginie on the screen behind me</figcaption></figure>
+        <figure><img src="assets/img/md-stage.webp" width="1400" height="933" alt="Freeman speaking at the podium beside green, gold and white balloon columns"><figcaption>Muma College of Business, 2025</figcaption></figure>
+        <figure><img src="assets/img/luncheon.webp" width="1170" height="798" alt="Freeman at a podium beside Rocky the Bull"><figcaption>Upstaged by Rocky</figcaption></figure>
+      </template>
+    </button>
+
+    <button class="cluster reveal" aria-haspopup="dialog">
+      <span class="stack"><img src="assets/img/g-rec-0.webp" width="1300" height="867" loading="lazy" decoding="async" alt=""><img src="assets/img/g-rec-1.webp" width="825" height="1100" loading="lazy" decoding="async" alt=""><img src="assets/img/g-rec-2.webp" width="1300" height="975" loading="lazy" decoding="async" alt=""><span class="c-count">3</span></span>
+      <span class="c-title">Student leadership</span>
+      <span class="c-meta">USF Sarasota-Manatee · 2023</span>
+      <template>
+        <div class="c-text"><p>Campus involvement and leadership nights at USF Sarasota-Manatee, shared with people who did at least as much as I did.</p></div>
+        <figure><img src="assets/img/g-rec-0.webp" width="1300" height="867" alt="Freeman at the 2023 Campus Involvement and Leadership Awards"><figcaption>Campus Involvement &amp; Leadership Awards, 2023</figcaption></figure>
+        <figure><img src="assets/img/g-rec-1.webp" width="825" height="1100" alt="Freeman holding a leadership award"><figcaption>Outstanding Student Leader</figcaption></figure>
+        <figure><img src="assets/img/g-rec-2.webp" width="1300" height="975" alt="Freeman with fellow student leaders"><figcaption>With fellow student leaders</figcaption></figure>
+      </template>
+    </button>
+
+    <button class="cluster reveal" aria-haspopup="dialog">
+      <span class="stack"><img src="assets/img/ksbe-trio.webp" width="1100" height="1188" loading="lazy" decoding="async" alt=""><img src="assets/img/ksbe-group.webp" width="1600" height="928" loading="lazy" decoding="async" alt=""><span class="c-count">2</span></span>
+      <span class="c-title">KSBE &amp; NSBE</span>
+      <span class="c-meta">Kennesaw State · March 2018</span>
+      <template>
+        <div class="c-text"><p>KSBE, Kennesaw State's chapter of the National Society of Black Engineers, at the NSBE conference in Pittsburgh in March 2018. These friends kept me going through the last stretch of my degree.</p></div>
+        <figure><img src="assets/img/ksbe-trio.webp" width="1100" height="1188" alt="Freeman in a colourful printed vest with two friends in front of the KSBE banner"><figcaption>KSBE at the NSBE conference, Pittsburgh</figcaption></figure>
+        <figure><img src="assets/img/ksbe-group.webp" width="1600" height="928" alt="Freeman with four friends from KSBE in front of the chapter banner"><figcaption>The KSBE crew</figcaption></figure>
+      </template>
+    </button>
+  </div>
+
+  <dialog class="burst" id="burst" aria-labelledby="burst-title">
+    <button class="bclose" id="bclose" aria-label="Put the photos back">×</button>
+    <div class="burst-head">
+      <h3 id="burst-title"></h3>
+      <span class="c-meta" id="burst-meta"></span>
+      <div class="burst-text" id="burst-text"></div>
+    </div>
+    <div class="burst-field" id="burst-field"></div>
+    <p class="burst-hint">Tap anywhere to put them back</p>
+  </dialog>
+</section>
+
+<!-- ===== Life ===== -->
+<section class="section life" id="life">
+  <header class="section-head reveal">
+    <p class="eyebrow">Off the clock</p>
+    <h2>Life outside work</h2>
+    <p class="section-sub">Bowling nights, beach days, long dinners, the occasional cruise. The people in these photos keep me honest and keep me laughing.</p>
+  </header>
+  <div class="reel" id="reel">
+    <div class="reel-track">
+      <figure class="r-tile s-hex"><img src="assets/img/friends-water.webp" width="1300" height="1297" loading="lazy" decoding="async" alt="A group of friends dressed up by the water at sunset"></figure>
+      <figure class="r-tile s-arch"><img src="assets/img/nature.webp" width="667" height="1000" loading="lazy" decoding="async" alt="Freeman on a wooden boardwalk, looking up at the trees"></figure>
+      <figure class="r-tile s-slant"><img src="assets/img/friends-bowling.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Friends posing at a bowling alley"></figure>
+      <figure class="r-tile s-circle"><img src="assets/img/friends-fair.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Freeman taking a selfie with two friends at a fair"></figure>
+      <figure class="r-tile s-blob"><img src="assets/img/beach-crew.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Freeman and two colleagues taking a selfie on the beach"></figure>
+      <figure class="r-tile s-arch"><img src="assets/img/steps.webp" width="880" height="1100" loading="lazy" decoding="async" alt="Freeman on stone steps in a blue shirt and mustard trousers"></figure>
+      <figure class="r-tile s-slant"><img src="assets/img/friends-selfie.webp" width="1300" height="975" loading="lazy" decoding="async" alt="A big group selfie outdoors on a sunny day"></figure>
+      <figure class="r-tile s-hex"><img src="assets/img/team-dinner.webp" width="1200" height="900" loading="lazy" decoding="async" alt="A long table of colleagues at a team dinner"></figure>
+      <figure class="r-tile s-arch"><img src="assets/img/yellow-1.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Freeman in a black jacquard suit against a bright yellow wall"></figure>
+      <figure class="r-tile s-slant"><img src="assets/img/dock-selfie.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Freeman and friends dressed up on a dock by the water"></figure>
+      <figure class="r-tile s-circle"><img src="assets/img/xmas.webp" width="675" height="900" loading="lazy" decoding="async" alt="Freeman in a white jacket beside a lit Christmas tree"></figure>
+      <figure class="r-tile s-blob"><img src="assets/img/bowtie.webp" width="675" height="900" loading="lazy" decoding="async" alt="Freeman with a friend in a green suit and red bow tie"></figure>
+      <figure class="r-tile s-hex"><img src="assets/img/museum.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Freeman in a black vest and white shirt outside an art museum"></figure>
+      <figure class="r-tile s-arch"><img src="assets/img/selfie-suit.webp" width="675" height="900" loading="lazy" decoding="async" alt="Freeman taking a selfie with a friend at a networking event"></figure>
+      <figure class="r-tile s-slant"><img src="assets/img/yellow-2.webp" width="750" height="1000" loading="lazy" decoding="async" alt="Freeman in profile in a black suit, his shadow on a yellow wall"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Education ===== -->
+<section class="section edu" id="education">
+  <header class="section-head reveal">
+    <p class="eyebrow">School</p>
+    <h2>Education</h2>
+  </header>
+  <div class="edu-grid">
+    <article class="edu-card reveal"><span class="yr">Expected May 2027</span><h3>M.S. Artificial Intelligence &amp; Business Analytics</h3><p>FinTech concentration · University of South Florida</p></article>
+    <article class="edu-card reveal"><span class="yr">Dec 2024</span><h3>M.S. Computer Science</h3><p>University of South Florida</p></article>
+    <article class="edu-card reveal"><span class="yr">Dec 2024</span><h3>M.S. Entrepreneurship in Applied Technologies</h3><p>University of South Florida</p></article>
+    <article class="edu-card reveal"><span class="yr">May 2018 · summa cum laude</span><h3>B.S. Electrical Engineering Technology</h3><p>Kennesaw State University</p></article>
+  </div>
+</section>
+
+<!-- ===== Contact ===== -->
+<section class="section contact" id="contact">
+  <div class="contact-card reveal">
+    <figure class="frame-circle"><img src="assets/img/headshot.webp" width="1600" height="1066" loading="lazy" decoding="async" alt="Studio portrait of Freeman in glasses, a white shirt and a dark vest"></figure>
+    <div>
+      <p class="eyebrow">Let's talk</p>
+      <h2>Say hello</h2>
+      <p>If you're working on community partnerships, analytics or energy access, or you just want to compare notes, I'd love to hear from you. A résumé is available on request.</p>
+      <div class="cta-row">
+        <a class="btn btn-gold" href="https://www.linkedin.com/in/freeman-talla/" target="_blank" rel="noopener noreferrer me">Message me on LinkedIn</a>
+        <button class="btn btn-ghost" id="email-btn" type="button">Email me</button>
+      </div>
+      <p class="email-note">“Email me” opens a new message in your own mail app.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>Sarasota, Florida. No trackers, no cookies, no ads.</p>
+  <p class="fine">© <span id="year">2026</span> Freeman Talla. Photos, writing and project images are personal. Please don't reuse them, and they may not be used to train AI models.</p>
+</footer>
+</body>
+</html>
