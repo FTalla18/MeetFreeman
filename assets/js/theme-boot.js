@@ -13,6 +13,21 @@
   root.setAttribute("data-theme", mode === "auto" ? auto : mode);
   root.classList.add("js");
 
+  // Language: on a first visit to the English home page from a browser set to
+  // French, open the French page. A choice made with the EN | FR switch is
+  // remembered and always wins. index.html (the EN link) never redirects.
+  try {
+    var choice = null;
+    try { choice = window.localStorage.getItem("ft-lang"); } catch (e) { /* storage blocked */ }
+    var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+    var path = window.location.pathname;
+    var onEnHome = /\/$/.test(path);
+    if (window.self === window.top && onEnHome && choice !== "en" &&
+        (choice === "fr" || /^fr(-|$)/i.test(String(langs[0])))) {
+      window.location.replace("fr.html" + window.location.hash);
+    }
+  } catch (e) { /* never block the page over this */ }
+
   // Clickjacking guard. GitHub Pages can't send frame-ancestors, so if another
   // site loads this page inside a frame, hide it and try to break out.
   if (window.self !== window.top) {

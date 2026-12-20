@@ -10,6 +10,21 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   root.classList.add("js");
 
+  // English or French page: the few words this script writes follow the page.
+  var FR = (root.getAttribute("lang") || "").slice(0, 2) === "fr";
+  var T = function (en, fr) { return FR ? fr : en; };
+
+  // EN | FR switch: remember the choice and stay on the same section.
+  $$(".lang-switch a[data-lang]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      try { window.localStorage.setItem("ft-lang", a.getAttribute("data-lang")); } catch (err) { /* storage blocked */ }
+      if (location.hash && /^#[A-Za-z][\w-]*$/.test(location.hash)) {
+        e.preventDefault();
+        window.location.href = a.getAttribute("href") + location.hash;
+      }
+    });
+  });
+
   /* ------------------------------------------------------------
      Themes: morning · afternoon · evening · auto
      ------------------------------------------------------------ */
@@ -194,7 +209,7 @@
     });
     if (status) {
       var title = $(".ptitle", tiles[f]);
-      status.textContent = (f + 1) + " of " + n + ": " + (title ? title.textContent : "");
+      status.textContent = (f + 1) + T(" of ", " sur ") + n + T(": ", " : ") + (title ? title.textContent : "");
     }
   }
 
@@ -302,7 +317,7 @@
     var dots = slides.map(function (s, i) {
       var b = document.createElement("button");
       b.type = "button";
-      b.setAttribute("aria-label", "Photo " + (i + 1) + " of " + slides.length);
+      b.setAttribute("aria-label", "Photo " + (i + 1) + T(" of ", " sur ") + slides.length);
       b.addEventListener("click", function () { show(i); restart(); });
       dotsHost.appendChild(b);
       // portrait photos are shown whole instead of cropped
@@ -330,7 +345,7 @@
     function setPaused(p) {
       paused = p;
       pauseBtn.setAttribute("aria-pressed", String(p));
-      pauseBtn.setAttribute("aria-label", p ? "Play slideshow" : "Pause slideshow");
+      pauseBtn.setAttribute("aria-label", p ? T("Play slideshow", "Lancer le diaporama") : T("Pause slideshow", "Mettre le diaporama en pause"));
       restart();
     }
     pauseBtn.addEventListener("click", function () { setPaused(!paused); });
@@ -383,7 +398,7 @@
       f = document.createElement("iframe");
       f.src = YT_ORIGIN + "/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&modestbranding=1&playsinline=1" +
         (fb ? "&enablejsapi=1&origin=" + encodeURIComponent(location.origin) : "");
-      f.title = box.getAttribute("data-title") || "USF Boundless Bulls video about Freeman Talla";
+      f.title = box.getAttribute("data-title") || T("USF Boundless Bulls video about Freeman Talla", "Vidéo USF Boundless Bulls sur Freeman Talla");
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.referrerPolicy = "strict-origin-when-cross-origin";
       f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox");
@@ -412,7 +427,7 @@
     emailBtn.addEventListener("click", function () {
       var addr = EK.map(function (c) { return String.fromCharCode(c ^ 23); }).reverse().join("");
       if (!/^[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(addr)) return;
-      window.location.href = "mailto:" + addr + "?subject=" + encodeURIComponent("Hello from your website");
+      window.location.href = "mailto:" + addr + "?subject=" + encodeURIComponent(T("Hello from your website", "Bonjour, depuis votre site"));
     });
   }
 
