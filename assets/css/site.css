@@ -831,3 +831,15 @@ main .tv-caption { margin-top: 16px; font: italic 500 1.4rem var(--serif); color
 
 /* clickjacking guard (see theme-boot.js) */
 html.framed body { display: none !important; }
+
+/* ===== project quotes ===== */
+.pquote { margin: 22px 0 18px; padding: 16px 20px 14px 22px; border-left: 3px solid var(--gold); border-radius: 0 14px 14px 0; background: linear-gradient(90deg, rgba(201, 162, 39, .12), transparent); }
+.pquote p { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.08rem; line-height: 1.45; text-align: left; }
+.pquote cite { display: block; margin-top: 8px; font-style: normal; font-size: .78rem; letter-spacing: .04em; color: var(--ink-soft); }
+.pquote cite::before { content: "— "; }
+
+/* ===== synapse video: fill the column ===== */
+.phone-video { grid-template-columns: 1fr; justify-items: center; gap: 10px; }
+.phone-video video { width: 100%; max-width: 340px; }
+.phone-video figcaption { text-align: center; padding-bottom: 0; }
+@media (max-width: 700px) { .phone-video video { width: 100%; max-width: 300px; } }
