@@ -168,11 +168,12 @@
       ring.style.removeProperty("transform");
       return;
     }
-    var w = tiles[0].offsetWidth || 320;
-    radius = Math.round((w / 2) / Math.tan(Math.PI / n)) + 36;
-    // shrink the whole ring on smaller screens instead of flattening it
-    var avail = carousel.clientWidth || window.innerWidth;
-    var sc = Math.max(.55, Math.min(1, avail / (w * 1.75)));
+    var w = 380; // tile width from the CSS; fixed so the zoomed stage cannot feed back into it
+    // neighbours sit edge to edge: no extra gap around the ring
+    radius = Math.round((w / 2) / Math.tan(Math.PI / n)) + 6;
+    // shrink the whole ring (tiles and spacing together) on smaller screens
+    var avail = Math.min(carousel.clientWidth || 9999, document.documentElement.clientWidth);
+    var sc = Math.max(.5, Math.min(1, avail / (w * 1.9)));
     carousel.style.setProperty("--s", sc.toFixed(3));
     tiles.forEach(function (t, i) {
       t.style.setProperty("transform", "rotateY(" + (i * angle) + "deg) translateZ(" + radius + "px)");

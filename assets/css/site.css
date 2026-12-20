@@ -736,8 +736,7 @@ main .tv-caption { margin-top: 16px; font: italic 500 1.4rem var(--serif); color
 @media (max-width: 860px) { .story-photo { position: static; } .tv-portrait { width: min(70%, 300px); } }
 
 /* projects ring: deeper perspective so it reads as a turning drum, scaled to fit any screen */
-.carousel3d .stage { height: calc(560px * var(--s, 1)); perspective: 1150px; }
-.carousel3d .ring3d { scale: var(--s, 1); }
+.carousel3d .stage { height: 630px; perspective: 1900px; perspective-origin: 50% 45%; zoom: var(--s, 1); }
 .carousel3d .ptile:not(.is-front) { opacity: .7; }
 
 /* press: feature on top, then a gap-free masonry of floating cards */
@@ -843,3 +842,10 @@ html.framed body { display: none !important; }
 .phone-video video { width: 100%; max-width: 340px; }
 .phone-video figcaption { text-align: center; padding-bottom: 0; }
 @media (max-width: 700px) { .phone-video video { width: 100%; max-width: 300px; } }
+
+/* ===== projects ring v3: bigger tiles, packed close, scaled as one piece ===== */
+.ring3d, .ptile { width: 380px; height: 530px; }
+.ptile > img, .ptile .tile-svg { height: 255px; }
+.ptitle { font-size: 1.55rem; }
+.pline { font-size: 1rem; }
+.ptag { font-size: .78rem; }
