@@ -347,20 +347,56 @@
   /* ------------------------------------------------------------
      YouTube: nothing loads from YouTube until the visitor asks.
      ------------------------------------------------------------ */
+  var YT_ORIGIN = "https://www.youtube-nocookie.com";
   $$(".yt").forEach(function (box) {
     var btn = $(".yt-play", box);
-    var id = box.getAttribute("data-id") || "";
-    if (!btn || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    if (!btn) return;
+    // Optional local copy, used if the YouTube video is removed,
+    // blocked from embedding, or YouTube can't be reached at all.
+    var fb = $("template.yt-fallback", box);
     btn.addEventListener("click", function () {
-      var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&modestbranding=1&playsinline=1";
+      var id = box.getAttribute("data-id") || "";
+      var card = box.closest(".ptile2");
+      var done = false, timer = null, f = null;
+      function onMsg(e) {
+        if (!f || e.origin !== YT_ORIGIN || e.source !== f.contentWindow || typeof e.data !== "string") return;
+        var m;
+        try { m = JSON.parse(e.data); } catch (err) { return; }
+        if (!m || typeof m !== "object") return;
+        if (m.event === "onError") { useFallback(); return; }  // 100/101/150: removed, private or not embeddable
+        window.clearTimeout(timer);                             // the player answered, so YouTube is working
+      }
+      function useFallback() {
+        if (done || !fb) return;
+        done = true;
+        window.clearTimeout(timer);
+        window.removeEventListener("message", onMsg);
+        var v = fb.content.querySelector("video").cloneNode(true);
+        box.replaceChildren(v);
+        box.classList.add("playing", "fallback");
+        var cap = box.parentNode && $(".yt-caption", box.parentNode);
+        if (cap && fb.getAttribute("data-caption")) cap.textContent = fb.getAttribute("data-caption").replace(/&nbsp;/g, "\u00a0");
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+      if (!/^[A-Za-z0-9_-]{11}$/.test(id)) { useFallback(); return; }
+      f = document.createElement("iframe");
+      f.src = YT_ORIGIN + "/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&modestbranding=1&playsinline=1" +
+        (fb ? "&enablejsapi=1&origin=" + encodeURIComponent(location.origin) : "");
       f.title = box.getAttribute("data-title") || "USF Boundless Bulls video about Freeman Talla";
       f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       f.referrerPolicy = "strict-origin-when-cross-origin";
       f.setAttribute("sandbox", "allow-scripts allow-same-origin allow-presentation allow-popups allow-popups-to-escape-sandbox");
+      if (fb) {
+        window.addEventListener("message", onMsg);
+        f.addEventListener("load", function () {
+          // the same handshake YouTube's own iframe API uses, without loading any YouTube script here
+          try { f.contentWindow.postMessage(JSON.stringify({ event: "listening", id: 1, channel: "widget" }), YT_ORIGIN); } catch (err) {}
+        });
+        timer = window.setTimeout(useFallback, 12000);          // YouTube unreachable or blocked
+      }
       box.replaceChildren(f);
       box.classList.add("playing");
-      var card = box.closest(".ptile2");
       if (card) card.classList.add("playing-wide");
     });
   });

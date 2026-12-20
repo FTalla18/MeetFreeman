@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Freeman Talla · engineer, analyst, partnership builder</title>
 <meta name="description" content="Freeman Talla: engineer and analyst in Sarasota, Florida. Partnerships and data at Junior Achievement of Tampa Bay, M.S. AI & Business Analytics at USF, and SOLAccess, a mission to bring reliable light to the world, one country at a time.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'none'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; frame-src https://www.youtube-nocookie.com; connect-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow, noai, noimageai">
 <meta name="tdm-reservation" content="1">
@@ -612,8 +612,14 @@
     <img src="assets/img/synapse-poster-wide.webp" width="960" height="540" loading="lazy" decoding="async" alt="Synapse Summit 2025 title card">
     <button class="yt-play" aria-label="Play the official Synapse Summit 2025 recap (loads YouTube)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
     <p class="yt-note">Plays from YouTube (privacy-enhanced mode) only after you press play.</p>
+    <template class="yt-fallback" data-caption="Synapse Summit 2025 recap (30&nbsp;s)">
+      <video controls playsinline preload="none" poster="assets/img/synapse-poster-wide.webp" width="960" height="540" controlslist="nodownload noremoteplayback" disablepictureinpicture aria-label="Synapse Summit 2025 recap (30 seconds)">
+        <source src="assets/video/synapse-summit-2025-wide.mp4" type="video/mp4">
+        Your browser can't play this video here.
+      </video>
+    </template>
   </div>
-  <figcaption><span>Official recap by Synapse Florida (1&nbsp;min&nbsp;32&nbsp;s)</span>
+  <figcaption><span class="yt-caption">Official recap by Synapse Florida (1&nbsp;min&nbsp;32&nbsp;s)</span>
     <a class="text-link" href="https://www.usf.edu/business/news/2025/synapse2025.aspx" target="_blank" rel="noopener noreferrer">USF Muma story <span aria-hidden="true">↗</span></a></figcaption>
 </figure>
     </div>
