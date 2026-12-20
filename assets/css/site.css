@@ -849,3 +849,14 @@ html.framed body { display: none !important; }
 .ptitle { font-size: 1.55rem; }
 .pline { font-size: 1rem; }
 .ptag { font-size: .78rem; }
+
+/* ===== synapse tile v2: wide 16:9 video under the text, caption and link on one line ===== */
+@media (min-width: 1021px) { .synapse { grid-template-columns: 1.2fr 1fr; } }
+.synapse-text { align-content: center; }
+.wide-video { margin: 8px 0 0; }
+.wide-video video {
+  width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; object-fit: cover;
+  border-radius: 18px; border: 3px solid var(--gold); box-shadow: 0 24px 40px -18px rgba(0, 0, 0, .55);
+}
+.wide-video figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; margin-top: 12px; font-size: .9rem; color: var(--ink-soft); }
+.wide-video figcaption .text-link { font-size: 1rem; }
