@@ -426,6 +426,23 @@
   });
 
   /* ------------------------------------------------------------
+     Back to top: shows once the opening section is out of view.
+     ------------------------------------------------------------ */
+  (function () {
+    var btn = $("#to-top"), hero = $("#top");
+    if (!btn || !hero) return;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (en) { btn.classList.toggle("show", !en[0].isIntersecting); }).observe(hero);
+    } else { btn.classList.add("show"); }
+    btn.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+      var brand = $(".brand");
+      if (brand) brand.focus({ preventScroll: true });
+    });
+  })();
+
+  /* ------------------------------------------------------------
      Email: the address is never written on the page. It is put
      together only when someone presses the button, and handed
      straight to their mail app (Outlook, Mail, Gmail, ...).

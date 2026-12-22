@@ -904,3 +904,26 @@ html:not([data-theme="evening"]) .star { animation: none; }
   .slide-dots button { position: relative; }
   .slide-dots button::after { content: ""; position: absolute; inset: -14px -7px; }
 }
+
+/* ===== back to top ===== */
+.to-top {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 59;
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--card-solid); color: var(--ink); border: 2px solid var(--gold); box-shadow: var(--shadow);
+  transition: opacity .3s, translate .3s, scale .2s;
+}
+.to-top svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.to-top:hover { scale: 1.08; }
+.to-top:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+html.js .to-top:not(.show) { opacity: 0; visibility: hidden; translate: 0 12px; transition: opacity .3s, translate .3s, visibility 0s .3s; }
+/* phones: bottom-right corner, lined up under the theme button */
+@media (max-width: 640px) { .to-top { right: 17px; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); } }
+@media (prefers-reduced-motion: reduce) { .to-top, html.js .to-top:not(.show) { transition: none; translate: none; } }
+@media print { .to-top { display: none; } }
+
+/* ===== keep the page exactly as wide as the phone =====
+   The hero ring, the 3D carousel's side tiles and the ribbons hang past the edge by design.
+   Clip them at the content edge so mobile browsers don't widen (and zoom out) the whole page.
+   "clip" (unlike "hidden") keeps the sticky photo in the story section working. */
+main { overflow-x: clip; }
+@supports not (overflow: clip) { @media (max-width: 860px) { main { overflow-x: hidden; } } }
