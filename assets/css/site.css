@@ -927,3 +927,9 @@ html.js .to-top:not(.show) { opacity: 0; visibility: hidden; translate: 0 12px; 
    "clip" (unlike "hidden") keeps the sticky photo in the story section working. */
 main { overflow-x: clip; }
 @supports not (overflow: clip) { @media (max-width: 860px) { main { overflow-x: hidden; } } }
+
+/* The palette's container is larger than its button (it also holds the hidden tray).
+   Let taps pass through the empty parts so it never blocks what's underneath,
+   such as the back-to-top button on phones. */
+.palette { pointer-events: none; }
+.palette-toggle, .palette.open .palette-tray { pointer-events: auto; }
