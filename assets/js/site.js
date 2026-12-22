@@ -112,7 +112,8 @@
     var host = $("#stars");
     if (!host) return;
     var frag = document.createDocumentFragment();
-    for (var i = 0; i < 90; i++) {
+    var nStars = window.matchMedia("(max-width: 860px)").matches ? 28 : 90;
+    for (var i = 0; i < nStars; i++) {
       var s = document.createElement("span");
       s.className = "star";
       s.style.setProperty("--x", (Math.random() * 100).toFixed(2) + "%");
@@ -127,12 +128,20 @@
 
   /* Gentle parallax for the drifting gold shapes + panel aim on scroll */
   var ticking = false;
+  var sky = $(".sky");
+  var lightMQ = window.matchMedia("(max-width: 860px), (pointer: coarse)");  // phones & tablets: no parallax
+  var heroVisible = true;
+  var heroPanel = $("#hero-panel");
+  if (heroPanel && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (en) { heroVisible = en[0].isIntersecting; }).observe(heroPanel);
+  }
   window.addEventListener("scroll", function () {
     if (ticking) return;
+    if (lightMQ.matches && !heroVisible) return;   // nothing to do on phones once past the hero
     ticking = true;
     window.requestAnimationFrame(function () {
-      if (!reduceMotion.matches) root.style.setProperty("--py", String(Math.round(window.scrollY)));
-      aimPanel();
+      if (sky && !reduceMotion.matches && !lightMQ.matches) sky.style.setProperty("--py", String(Math.round(window.scrollY)));
+      if (heroVisible) aimPanel();
       ticking = false;
     });
   }, { passive: true });

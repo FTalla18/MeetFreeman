@@ -882,3 +882,25 @@ html[lang="fr"] .ring text { letter-spacing: .2em; }
   html[lang="fr"] .nav ul a { padding: 12px 16px; }
   html[lang="fr"] .lang-switch { margin-left: auto; }
 }
+
+/* ===== smoother on phones ===== */
+/* stars only twinkle when they can be seen */
+html:not([data-theme="evening"]) .star { animation: none; }
+@media (max-width: 860px), (pointer: coarse) {
+  /* background shapes stay put; no scroll-linked movement */
+  .drift { animation: none !important; transform: none !important; will-change: auto; }
+  .drift.d4, .drift.d6 { display: none; }
+  /* frosted glass is costly on phone GPUs while scrolling: use solid surfaces instead */
+  .nav { background: var(--card-solid); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .tile { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--card-solid); }
+  .burst::backdrop, .pdialog::backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .burst::backdrop { background: rgba(5, 11, 30, .72); }
+  /* floating press tiles stop bobbing */
+  .ptile2 { animation: none !important; }
+  /* comfortable tap targets (about 44px) */
+  .nav .lang-switch a { padding: 10px 12px; }
+  .text-link { padding-block: 8px; }
+  .slide-dots { gap: 14px; }
+  .slide-dots button { position: relative; }
+  .slide-dots button::after { content: ""; position: absolute; inset: -14px -7px; }
+}
