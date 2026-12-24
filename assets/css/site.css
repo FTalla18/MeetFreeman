@@ -933,3 +933,17 @@ main { overflow-x: clip; }
    such as the back-to-top button on phones. */
 .palette { pointer-events: none; }
 .palette-toggle, .palette.open .palette-tray { pointer-events: auto; }
+
+/* ===== Life: "On the pitch" soccer block (video + 2x2 gold-framed photos) ===== */
+.pitch { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px 32px; align-items: center; margin-top: 40px; }
+.pitch-head { grid-column: 1 / -1; max-width: 720px; }
+.pitch-head h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); margin: 2px 0 8px; }
+.pitch-head p:last-child { color: var(--ink-soft); font-size: 1.05rem; margin: 0; }
+.pitch-video { margin: 0; }
+.pitch-video figcaption { justify-content: flex-start; }
+.pitch-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.pitch-photos figure { margin: 0; padding: 4px; border-radius: 16px; background: linear-gradient(140deg, var(--gold-2), var(--gold) 45%, var(--gold-deep)); box-shadow: 0 16px 26px -14px rgba(0, 0, 0, .45); transition: transform .4s var(--ease); }
+.pitch-photos figure:hover { transform: scale(1.03) rotate(-.6deg); }
+.pitch-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+@media (max-width: 860px) { .pitch { grid-template-columns: 1fr; } .pitch-photos { gap: 10px; } }
+@media (hover: none), (pointer: coarse) { .pitch-photos figure:hover { transform: none; } }
