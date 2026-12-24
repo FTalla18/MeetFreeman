@@ -447,15 +447,22 @@
      together only when someone presses the button, and handed
      straight to their mail app (Outlook, Mail, Gmail, ...).
      ------------------------------------------------------------ */
+  var EK = [98, 115, 114, 57, 113, 100, 98, 87, 120, 99, 120, 98, 120, 96, 118, 123, 123, 118, 99, 113];
+  function openMail(subject) {
+    var addr = EK.map(function (c) { return String.fromCharCode(c ^ 23); }).reverse().join("");
+    if (!/^[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(addr)) return;
+    window.location.href = "mailto:" + addr + "?subject=" + encodeURIComponent(subject);
+  }
   var emailBtn = $("#email-btn");
   if (emailBtn) {
-    var EK = [98, 115, 114, 57, 113, 100, 98, 87, 120, 99, 120, 98, 120, 96, 118, 123, 123, 118, 99, 113];
     emailBtn.addEventListener("click", function () {
-      var addr = EK.map(function (c) { return String.fromCharCode(c ^ 23); }).reverse().join("");
-      if (!/^[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(addr)) return;
-      window.location.href = "mailto:" + addr + "?subject=" + encodeURIComponent(T("Hello from your website", "Bonjour, depuis votre site"));
+      openMail(T("Hello from your website", "Bonjour, depuis votre site"));
     });
   }
+  /* Other buttons (support the mission, request a consult) carry their subject line in data-mail. */
+  Array.prototype.forEach.call(document.querySelectorAll("button[data-mail]"), function (b) {
+    b.addEventListener("click", function () { openMail(b.getAttribute("data-mail")); });
+  });
 
   /* ------------------------------------------------------------
      Giving back: click a stack and its photos burst out of the

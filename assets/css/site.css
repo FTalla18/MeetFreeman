@@ -947,3 +947,45 @@ main { overflow-x: clip; }
 .pitch-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
 @media (max-width: 860px) { .pitch { grid-template-columns: 1fr; } .pitch-photos { gap: 10px; } }
 @media (hover: none), (pointer: coarse) { .pitch-photos figure:hover { transform: none; } }
+
+/* ===== SOLAccess mission band + consult offer ===== */
+.mission { padding-bottom: 20px; }
+.mission-card { position: relative; overflow: hidden; padding: clamp(28px, 4vw, 52px); border-radius: 32px; border: 2px solid var(--gold); color: #F5EEDC;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(242, 207, 116, .22), transparent 55%), linear-gradient(150deg, var(--navy), #152A60 60%, #3A1424);
+  box-shadow: 0 40px 70px -30px rgba(11, 27, 63, .7); }
+.mission-card::after { content: ""; position: absolute; right: -70px; top: -70px; width: 260px; height: 260px; border-radius: 50%; border: 2px solid rgba(242, 207, 116, .35); background: radial-gradient(circle, rgba(242, 207, 116, .25), transparent 65%); pointer-events: none; }
+.mission-card .eyebrow { color: var(--gold-2); }
+.mission-card h2 { max-width: 26ch; color: #FFF8E6; }
+.mission-card p { color: #D9DDEA; }
+.mission-lede { max-width: 68ch; font-size: 1.1rem; }
+.mission-sub { margin: 34px 0 14px; font-family: var(--serif); font-size: 1.35rem; color: var(--gold-2); }
+.mstats { list-style: none; padding: 0; margin: 28px 0 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.mstat { padding: 18px 16px; border-radius: 18px; border: 2px solid rgba(242, 207, 116, .55); background: rgba(255, 255, 255, .04); }
+.mstat strong { display: block; font: 700 clamp(1.6rem, 2.6vw, 2.1rem)/1.1 var(--serif); color: var(--gold-2); margin-bottom: 6px; }
+.mstat span { display: block; font-size: .9rem; line-height: 1.4; color: #D9DDEA; }
+.mpillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.mpillar { padding: 18px; border-radius: 18px; border-top: 3px solid var(--gold); background: rgba(255, 255, 255, .05); }
+.mpillar h3 { font-size: 1.1rem; margin: 0 0 6px; color: #FFF8E6; }
+.mpillar p { margin: 0; font-size: .95rem; }
+.mroad { list-style: none; padding: 0; margin: 0 0 22px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: none; }
+.mroad li { position: relative; padding: 16px 18px 16px 22px; border-left: 3px solid var(--gold); }
+.mroad .yr { display: block; font: 700 .78rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-2); }
+.mroad strong { display: block; font-family: var(--serif); font-size: 1.1rem; color: #FFF8E6; margin: 2px 0 4px; }
+.mroad span:last-child { font-size: .93rem; color: #D9DDEA; }
+.mission-card .btn-ghost { color: #F5EEDC; }
+.mission-card .btn-ghost:hover { background: rgba(242, 207, 116, .12); }
+.mission-fine { max-width: 80ch; font-size: .82rem; opacity: .85; margin: 0; }
+.offer-card { margin-top: 26px; display: grid; grid-template-columns: 1fr auto; gap: 26px 40px; align-items: center; padding: 30px 36px; border-radius: 28px; border: 2px solid var(--gold); background: var(--chip); }
+.offer-card h3 { font-size: clamp(1.4rem, 2.4vw, 1.8rem); margin: 2px 0 8px; }
+.offer-card p { margin: 0; }
+.offer-cta { display: grid; justify-items: center; gap: 10px; text-align: center; min-width: 220px; }
+.offer-price { display: flex; align-items: baseline; gap: 8px; }
+.offer-price strong { font: 700 2.4rem/1 var(--serif); color: var(--gold); }
+.offer-price span { color: var(--ink-soft); font-size: .95rem; }
+.offer-cta .fine { font-size: .8rem; color: var(--ink-soft); max-width: 26ch; }
+@media (max-width: 1100px) { .mstats { grid-template-columns: repeat(3, 1fr); } .mpillars { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 760px) {
+  .mstats { grid-template-columns: repeat(2, 1fr); } .mstats li:last-child { grid-column: 1 / -1; }
+  .mpillars, .mroad { grid-template-columns: 1fr; }
+  .offer-card { grid-template-columns: 1fr; padding: 24px; } .offer-cta { justify-items: start; text-align: left; }
+}
