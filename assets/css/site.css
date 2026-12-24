@@ -992,3 +992,7 @@ main { overflow-x: clip; }
 
 .mission-src { text-align: left; hyphens: none; margin: 12px 0 0; font-size: .8rem; color: #B9C0D6 !important; }
 .mission-src a { color: var(--gold-2); }
+
+.offer-ask { padding: 9px 18px; font-size: .85rem; }
+.offer-cta .fine { text-align: left; hyphens: none; }
+@media (min-width: 761px) { .offer-cta .fine { text-align: center; } }
