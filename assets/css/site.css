@@ -509,6 +509,7 @@ html[data-theme="evening"] .ptag { color: var(--gold-2); }
   clip-path: polygon(calc(var(--cut) - 1px) 0, calc(100% - var(--cut) + 1px) 0, 100% calc(var(--cut) - 1px), 100% calc(100% - var(--cut) + 1px), calc(100% - var(--cut) + 1px) 100%, calc(var(--cut) - 1px) 100%, 0 calc(100% - var(--cut) + 1px), 0 calc(var(--cut) - 1px));
 }
 .hex { display: flex; flex-direction: column; gap: 4px; padding: 22px 22px 20px; min-height: 150px; }
+.hex a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .hex .yr { font: 600 .82rem var(--serif); color: var(--red); }
 html[data-theme="evening"] .hex .yr { color: var(--gold-2); }
 .hex strong { font: 600 1.12rem/1.25 var(--serif); }
